@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Snake · Water · Gun</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="game">
+
+  <p class="title">Snake · Water · Gun</p>
+  <p class="subtitle">Pick your move and outsmart the computer</p>
+
+  <!-- Scoreboard -->
+  <div class="scoreboard">
+    <div class="score-card win">
+      <div class="score-label">You Win</div>
+      <div class="score-num" id="s-win">0</div>
+    </div>
+    <div class="score-card draw">
+      <div class="score-label">Draws</div>
+      <div class="score-num" id="s-draw">0</div>
+    </div>
+    <div class="score-card lose">
+      <div class="score-label">Computer</div>
+      <div class="score-num" id="s-lose">0</div>
+    </div>
+  </div>
+
+  <!-- Arena -->
+  <div class="arena">
+    <div class="arena-side">
+      <div class="arena-label">You</div>
+      <div class="arena-icon" id="player-icon">🤔</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="arena-side">
+      <div class="arena-label">Computer</div>
+      <div class="arena-icon" id="cpu-icon">❓</div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="result-badge">
+    <span class="badge idle" id="result-badge">Choose your move below</span>
+  </div>
+
+  <!-- Choice Buttons -->
+  <div class="choices">
+    <button class="choice-btn" id="btn-snake" onclick="play('snake')">
+      <span class="choice-emoji">🐍</span>
+      <span class="choice-name">Snake</span>
+      <span class="choice-desc">drinks water</span>
+    </button>
+    <button class="choice-btn" id="btn-water" onclick="play('water')">
+      <span class="choice-emoji">💧</span>
+      <span class="choice-name">Water</span>
+      <span class="choice-desc">rusts gun</span>
+    </button>
+    <button class="choice-btn" id="btn-gun" onclick="play('gun')">
+      <span class="choice-emoji">🔫</span>
+      <span class="choice-name">Gun</span>
+      <span class="choice-desc">shoots snake</span>
+    </button>
+  </div>
+
+  <!-- History -->
+  <div class="history" id="history-section" style="display:none">
+    <div class="history-title">Round history (last 10)</div>
+    <div class="history-list" id="history-list"></div>
+  </div>
+
+  <!-- Bottom Buttons -->
+  <div class="bottom-row">
+    <button class="reset-btn" onclick="resetGame()">🔄 Reset scores</button>
+    <button class="rules-btn-main" onclick="toggleRules()">📖 How to play</button>
+  </div>
+
+  <!-- Rules Panel -->
+  <div class="rules-panel" id="rules-panel">
+    <strong>🐍 Snake</strong> beats 💧 Water — drinks it<br>
+    <strong>💧 Water</strong> beats 🔫 Gun — makes it rust<br>
+    <strong>🔫 Gun</strong> beats 🐍 Snake — shoots it<br>
+    Same choice = 🤝 Draw
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
